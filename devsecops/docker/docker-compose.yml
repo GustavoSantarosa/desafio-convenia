@@ -1,0 +1,13 @@
+services:
+  desafio-convenia:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: desafio-convenia
+    ports:
+      - "8000:8000"
+    volumes:
+        - ./../../:/var/www
+        - /var/www/vendor
+    working_dir: /var/www
+    command: ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf", "-n"]

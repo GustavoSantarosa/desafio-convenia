@@ -19,3 +19,9 @@ Com base no pdf e csv fonecidos, aqui esta um resumo do desenvolvimento do proje
 - Banco de dados especifico nao foi mencionado, porem optei por utilizar mysql, por ser amplamente utilizado e suportado pelo laravel.
 - Para testes automatizados, utilizei o pestphp, que é uma ferramenta moderna e simples para escrever testes em PHP baseado no PHPUnit.
 - Utilização do Docker para criar um ambiente de desenvolvimento consistente e isolado.
+
+## Fase 3: Preparação do Ambiente de Desenvolvimento
+
+- Configuração inicial do ambiente de desenvolvimento com Docker utilizando supervisor para gerenciar os processos de fila e servidor web com swoole
+    - Neste caso, eu poderia ter utilizado o server comum do artisan, porem optei por utilizar o swoole para melhorar a performance do servidor web, por ser assíncrono e suportar múltiplas conexões simultâneas. Alem de ser simples de configurar com o laravel octane. Faz sentido, ja iniciar o desenvolvimento por ele, pois la na frente, a mudança posterior, pode acarretar em mais trabalho. pois a forma como o laravel faz o boot dos containers, muda um pouco.
+    - Reaproveitei um dos meus dockerfile que costumo utilizar em meus projetos laravel.
