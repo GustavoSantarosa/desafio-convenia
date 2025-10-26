@@ -26,3 +26,5 @@ Com base no pdf e csv fonecidos, aqui esta um resumo do desenvolvimento do proje
     - Neste caso, eu poderia ter utilizado o server comum do artisan, porem optei por utilizar o swoole para melhorar a performance do servidor web, por ser assíncrono e suportar múltiplas conexões simultâneas. Alem de ser simples de configurar com o laravel octane. Faz sentido, ja iniciar o desenvolvimento por ele, pois la na frente, a mudança posterior, pode acarretar em mais trabalho. pois a forma como o laravel faz o boot dos containers, muda um pouco.
     - Reaproveitei um dos meus dockerfile que costumo utilizar em meus projetos laravel.
 - Iniciado o projeto do laravel com a configuração básica, com pestphp ja pre configurado.
+- Configurado algumas regras no pint para manter o padrão de código consistente que costumo utilizar nos meus projetos como apoio.
+
