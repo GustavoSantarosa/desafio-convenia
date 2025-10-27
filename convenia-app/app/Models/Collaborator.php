@@ -11,4 +11,12 @@ class Collaborator extends Model
 {
     /** @use HasFactory<\Database\Factories\CollaboratorFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'email',
+        'cpf',
+        'city',
+        'state',
+    ];
 }

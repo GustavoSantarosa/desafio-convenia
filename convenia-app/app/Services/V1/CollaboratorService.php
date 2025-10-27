@@ -4,8 +4,12 @@ declare(strict_types = 1);
 
 namespace App\Services\V1;
 
+use App\Jobs\ImportCollaboratorsJob;
 use App\Models\Collaborator;
+use App\Notifications\ImportingFinished;
+use App\Repository\CsvRepository;
 use App\Services\BaseService;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
 
 class CollaboratorService extends BaseService
@@ -51,14 +55,19 @@ class CollaboratorService extends BaseService
         return false;
     }
 
-    public function import(array $data): Collection
+    public function import(UploadedFile $data): Object
     {
-        $imported = collect();
+        $csv = new CsvRepository(collumLimiter: ',');
+        $csv->setRestrictedHeader(config('import.collaborator.headers'));
 
-        foreach ($data as $item) {
-            $imported->push($this->getModel()::create($item));
+        $csv->importFile($data->getRealPath());
+
+        if(count($csv->getCollection()) > 0) {
+            ImportCollaboratorsJob::dispatch($csv->getCsv(false));
         }
 
-        return $imported;
+        return (object) [
+            'message' => __('Import job dispatched successfully. You will be notified once the import is complete.'),
+        ];
     }
 }

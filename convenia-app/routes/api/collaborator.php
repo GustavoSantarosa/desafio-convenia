@@ -9,6 +9,8 @@ Route::prefix('v1')
     ->controller('CollaboratorController')
     ->middleware(['auth:jwt'])
     ->group(function (): void {
+        Route::post('import', 'import')
+            ->name('import');
         Route::apiResource('', 'CollaboratorController')
             ->parameters([
                 '' => 'id',

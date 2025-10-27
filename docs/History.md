@@ -44,3 +44,10 @@ Com base no pdf e csv fonecidos, aqui esta um resumo do desenvolvimento do proje
     - Criei um seeder para popular o banco de dados com um usuário admin para facilitar os testes.
     - Habilitei uma validação que checa se o dominio do email existe, para evitar cadastros com emails inválidos.
 - Configurei o scribe para gerar a documentação da api e com o comando `php artisan scribe:generate` gerei a documentação inicial.
+- Voltando ao foco nos colaboradores, comecei a implementar as funcionalidades de CRUD.
+    - Adiantei a rota de importação do arquivo csv.
+    - Adicionei o repository pattern para abstrair as operações com csv, facilitando a manutenção e possíveis mudanças futuras. Um ponto interessante, eu nao julgo necessario utilizar repository para interação com o banco de dados no laravel, uma vez que o próprio eloquent já abstrai bem essas operações utilizando Active Record, porem para manipulação de arquivos csv ou qualquer outra comunicação externa a regra de negocio, acheo interessante essa abordagem.
+    - Na rota de importação do csv, como um dos requisitos do desafio era utilizar filas para processar o arquivo de forma assíncrona, melhorando a performance e a experiência do usuário, foi implementado, fiquei em duvida se utilizaria o processo de batch, mas achei que estaria exagerando muito e conforme foi orientado a evitar complexidades desnecessarias nao utilizei.
+    - Criei uma config para gerenciar importações, como regex de aceitação de validações, tamanho de chunk, entre outras coisas, facilitando futuras manutenções, sem a necessidade de alterar o código. Daria para ter criado mais validações, mas como exemplo, achei que era o suficiente.
+    - Tambem criei o arquivo lang, para demonstrar que eu tambem tenho conhecimento disso, mas nao coloquei muito esforço nisso, pois nao foi requisitado no desafio.
+    - Criado uma notification conforme solicitado no desafio, para notificar o usuário quando a importação for concluída. basta apenas configurar o email no env.

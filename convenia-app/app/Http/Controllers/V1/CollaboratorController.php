@@ -56,6 +56,6 @@ class CollaboratorController extends BaseController
     public function import(ImportRequest $request): JsonResponse
     {
         return $this->getService()
-            ->import($request->validated());
+            ->import(collect($request->validated())->first());
     }
 }

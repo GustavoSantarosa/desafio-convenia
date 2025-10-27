@@ -22,6 +22,7 @@ class ImportRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'file' => 'required|file|mimes:csv,txt',
         ];
     }
 }
