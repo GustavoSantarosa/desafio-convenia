@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace App\Http\Controllers\V1;
 
-use Illuminate\Http\Request;
-use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\BaseController;
-use App\Services\V1\CollaboratorService;
 use App\Http\Resources\CollaboratorResource;
+use App\Services\V1\CollaboratorService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class CollaboratorController extends BaseController
 {
