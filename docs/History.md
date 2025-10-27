@@ -43,3 +43,4 @@ Com base no pdf e csv fonecidos, aqui esta um resumo do desenvolvimento do proje
     - Criei as rotas necessarias para login, logout e refresh token, e me.
     - Criei um seeder para popular o banco de dados com um usuário admin para facilitar os testes.
     - Habilitei uma validação que checa se o dominio do email existe, para evitar cadastros com emails inválidos.
+- Configurei o scribe para gerar a documentação da api e com o comando `php artisan scribe:generate` gerei a documentação inicial.

@@ -2,6 +2,10 @@
 
 - [Historia](./docs/History.md)
 - [Início](./docs/Start.md)
+- [Documentação da API](http://localhost:8000/docs) (após subir a aplicação)
+- [Postman Collection](http://localhost:8000/docs.postman)
+- [OpenAPI Spec](http://localhost:8000/docs.openapi)
+
 
 ...
 
@@ -37,4 +41,4 @@
 
 # Bibliotecas Utilizadas
 - [tymon/jwt-auth](https://jwt-auth.readthedocs.io/en/develop/): Biblioteca para autenticação via JWT (JSON Web Tokens) no Laravel.
-- [knuckleswtf/scribe](./docs/Start.md): Ferramenta para geração automática de documentação de APIs RESTful no Laravel.
+- [knuckleswtf/scribe](https://scribe.knuckles.wtf/laravel/): Ferramenta para geração automática de documentação de APIs RESTful no Laravel.
