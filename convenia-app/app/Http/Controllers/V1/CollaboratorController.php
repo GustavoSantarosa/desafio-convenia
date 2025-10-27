@@ -7,7 +7,6 @@ namespace App\Http\Controllers\V1;
 use App\Http\Controllers\BaseController;
 use App\Http\Requests\V1\Collaborator\ImportRequest;
 use App\Http\Requests\V1\Collaborator\IndexRequest;
-use App\Http\Requests\V1\Collaborator\ShowRequest;
 use App\Http\Requests\V1\Collaborator\StoreRequest;
 use App\Http\Requests\V1\Collaborator\UpdateRequest;
 use App\Http\Resources\CollaboratorResource;
