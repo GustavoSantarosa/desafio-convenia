@@ -51,3 +51,4 @@ Com base no pdf e csv fonecidos, aqui esta um resumo do desenvolvimento do proje
     - Criei uma config para gerenciar importações, como regex de aceitação de validações, tamanho de chunk, entre outras coisas, facilitando futuras manutenções, sem a necessidade de alterar o código. Daria para ter criado mais validações, mas como exemplo, achei que era o suficiente.
     - Tambem criei o arquivo lang, para demonstrar que eu tambem tenho conhecimento disso, mas nao coloquei muito esforço nisso, pois nao foi requisitado no desafio.
     - Criado uma notification conforme solicitado no desafio, para notificar o usuário quando a importação for concluída. basta apenas configurar o email no env.
+    - Lembra do form request para index? ajustamos ele, e agora ele passa a validar scopes, paginação entre outros, o ceu é o limite. coloquei somente 2 exemplos para demonstrar.

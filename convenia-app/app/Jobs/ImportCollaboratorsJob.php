@@ -14,7 +14,7 @@ use Illuminate\Http\Response;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class ImportCollaboratorsJob implements ShouldQueue
 {
@@ -63,15 +63,17 @@ class ImportCollaboratorsJob implements ShouldQueue
                             $message
                         );
                     }
-                    if(!isset($item['cpf'])) {
+
+                    if (!isset($item['cpf'])) {
                         $message = __('CPF is missing for item: ' . json_encode($item));
 
                         Log::debug($message);
                         Log::debug($item);
+
                         return $item;
                     }
 
-                    if(Collaborator::query()->where('cpf', $item['cpf'])->exists()) {
+                    if (Collaborator::query()->where('cpf', $item['cpf'])->exists()) {
                         $message = __('Duplicate CPF found for item: ' . json_encode($item));
 
                         Log::debug($message);
@@ -93,7 +95,7 @@ class ImportCollaboratorsJob implements ShouldQueue
                         return;
                     }
 
-                    if(!isset($item['cpf'])) {
+                    if (!isset($item['cpf'])) {
                         Log::debug(__('Skipping item due to missing CPF: ' . json_encode($item)));
 
                         return;
@@ -114,7 +116,7 @@ class ImportCollaboratorsJob implements ShouldQueue
         auth()->user()?->notify(new ImportingFinished('Processamento realizado com sucesso.'));
     }
 
-    public function failed(\Throwable $exception): void
+    public function failed(Throwable $exception): void
     {
         Log::error(__('Importing collaborators job failed: ' . $exception->getMessage()));
 

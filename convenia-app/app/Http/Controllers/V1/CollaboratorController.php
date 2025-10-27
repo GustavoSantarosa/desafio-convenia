@@ -14,6 +14,7 @@ use App\Http\Resources\CollaboratorResource;
 use App\Services\V1\CollaboratorService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class CollaboratorController extends BaseController
 {
@@ -24,12 +25,12 @@ class CollaboratorController extends BaseController
 
     public function index(IndexRequest $request): JsonResponse | Collection
     {
-        $collaborators = $this->getService()->index();
+        $collaborators = $this->getService()->list($request);
 
-        return response()->json($collaborators);
+        return $this->response($this->getResource(), $collaborators);
     }
 
-    public function show(ShowRequest $request, int $id): JsonResponse
+    public function show(Request $request, int $id): JsonResponse
     {
         return $this->getService()
             ->show($id, $request->get('includes', []));
@@ -55,7 +56,11 @@ class CollaboratorController extends BaseController
 
     public function import(ImportRequest $request): JsonResponse
     {
-        return $this->getService()
+        $result = $this->getService()
             ->import(collect($request->validated())->first());
+
+        return response()->json([
+            'message' => $result->message,
+        ]);
     }
 }

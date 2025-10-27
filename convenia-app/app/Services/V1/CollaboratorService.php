@@ -6,19 +6,23 @@ namespace App\Services\V1;
 
 use App\Jobs\ImportCollaboratorsJob;
 use App\Models\Collaborator;
-use App\Notifications\ImportingFinished;
 use App\Repository\CsvRepository;
 use App\Services\BaseService;
+use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Collection;
 
 class CollaboratorService extends BaseService
 {
     protected string $model = Collaborator::class;
 
-    public function index(): Collection
+    public function list(Request $request): object
     {
-        return $this->getModel()::all();
+        $result = $this->usePagination($request);
+
+        return (object) [
+            'message' => __('Collaborators retrieved successfully.'),
+            'data'    => $result,
+        ];
     }
 
     public function findById(int $id): ?Collaborator
@@ -55,14 +59,14 @@ class CollaboratorService extends BaseService
         return false;
     }
 
-    public function import(UploadedFile $data): Object
+    public function import(UploadedFile $data): object
     {
         $csv = new CsvRepository(collumLimiter: ',');
         $csv->setRestrictedHeader(config('import.collaborator.headers'));
 
         $csv->importFile($data->getRealPath());
 
-        if(count($csv->getCollection()) > 0) {
+        if (count($csv->getCollection()) > 0) {
             ImportCollaboratorsJob::dispatch($csv->getCsv(false));
         }
 
