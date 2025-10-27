@@ -21,6 +21,15 @@ return new class() extends Migration {
             $table->string('state');
             $table->timestamps();
         });
+
+        Schema::create('collaborator_user', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('collaborator_id')->constrained('collaborators')->cascadeOnDelete();
+            $table->timestamps();
+
+            $table->unique(['user_id', 'collaborator_id']);
+        });
     }
 
     /**

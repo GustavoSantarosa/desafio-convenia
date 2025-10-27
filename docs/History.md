@@ -52,3 +52,4 @@ Com base no pdf e csv fonecidos, aqui esta um resumo do desenvolvimento do proje
     - Tambem criei o arquivo lang, para demonstrar que eu tambem tenho conhecimento disso, mas nao coloquei muito esforço nisso, pois nao foi requisitado no desafio.
     - Criado uma notification conforme solicitado no desafio, para notificar o usuário quando a importação for concluída. basta apenas configurar o email no env.
     - Lembra do form request para index? ajustamos ele, e agora ele passa a validar scopes, paginação entre outros, o ceu é o limite. coloquei somente 2 exemplos para demonstrar.
+    - Realmente, vou parar por aqui, mas ainda faltam algumas funcionalidades, como scopes, testes com o pestphp, policys para autorização, gates, scopes globais, mas caso amanha eu tenha tempo e permitam, eu continuo o desafio, infelizmente trabalhando full time, fazendo freelas e estudando, o tempo anda curto rsrsrs.
