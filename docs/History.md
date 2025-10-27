@@ -35,3 +35,4 @@ Com base no pdf e csv fonecidos, aqui esta um resumo do desenvolvimento do proje
 - Observando que o desafio girava em torno de colaboradores e por isso comecei com a modelagem do colaborador, criando migrations, models, factories, controllers e services relacionados.
     - Com o comando `php artisan make:model Collaborator -mfc` criei a model, migration, factory e controller de uma vez.
     - Criei o service para encapsular a lógica de negócio relacionada aos colaboradores, mantendo os controllers mais limpos e focados em lidar com as requisições HTTP.
+- Com base no csv fornecido, criei as colunas na migration de colaboradores, os formRequest para validação dos dados de entrada (sim, criei também formRequest para index e show, mais pra frente vocês entenderão o porquê :D), os resources para formatar as respostas da API, e nao menos importante, os faker da factories para utilizar nos testes mais pra frente.
