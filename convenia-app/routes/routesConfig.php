@@ -9,4 +9,12 @@ return fn () => Route::namespace('App\\Http\\Controllers')
         'api',
     ])
     ->group(function (): void {
+        /*
+        |--------------------------------------------------------------------------
+        | Routes For Collaborators
+        |--------------------------------------------------------------------------
+        */
+        Route::prefix('collaborators')
+            ->name('collaborators.')
+            ->group(base_path('routes/api/collaborator.php'));
     });

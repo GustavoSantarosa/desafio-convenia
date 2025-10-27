@@ -28,3 +28,10 @@ Com base no pdf e csv fonecidos, aqui esta um resumo do desenvolvimento do proje
 - Iniciado o projeto do laravel com a configuração básica, com pestphp ja pre configurado.
 - Configurado algumas regras no pint para manter o padrão de código consistente que costumo utilizar nos meus projetos como apoio.
 
+## Fase 4: Desenvolvimento das Funcionalidades
+- Para a etapa de autenticação utilizando jwt utilizarei a biblioteca tymon/jwt-auth, que é uma das mais populares e bem suportadas na comunidade laravel.
+- Para documentação da api, optei por utilizar o knuckleswtf/scribe, que é uma ferramenta poderosa para gerar documentação de APIs RESTful no laravel.
+- Fiz alguns ajustes na organização dos arquivos de middlewares, routes, controllers e services para manter uma estrutura limpa e fácil de entender.
+- Observando que o desafio girava em torno de colaboradores e por isso comecei com a modelagem do colaborador, criando migrations, models, factories, controllers e services relacionados.
+    - Com o comando `php artisan make:model Collaborator -mfc` criei a model, migration, factory e controller de uma vez.
+    - Criei o service para encapsular a lógica de negócio relacionada aos colaboradores, mantendo os controllers mais limpos e focados em lidar com as requisições HTTP.
