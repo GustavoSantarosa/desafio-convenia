@@ -37,3 +37,4 @@ Com base no pdf e csv fonecidos, aqui esta um resumo do desenvolvimento do proje
     - Criei o service para encapsular a lógica de negócio relacionada aos colaboradores, mantendo os controllers mais limpos e focados em lidar com as requisições HTTP.
 - Com base no csv fornecido, criei as colunas na migration de colaboradores, os formRequest para validação dos dados de entrada (sim, criei também formRequest para index e show, mais pra frente vocês entenderão o porquê :D), os resources para formatar as respostas da API, e nao menos importante, os faker da factories para utilizar nos testes mais pra frente.
 - Criei um script command no composer para rodar o pint com as regras pré-definidas, facilitando a padronização do código, e pela primeira vez, rodei o pint no projeto todo.
+- Refinado um pouco as classes criadas, e criado o BaseService para abstrair algumas funcionalidades comuns entre os services.
