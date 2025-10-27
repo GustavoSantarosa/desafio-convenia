@@ -36,5 +36,5 @@
 - Laravel Queues
 
 # Bibliotecas Utilizadas
-- [tymon/jwt-auth](./docs/Start.md): Biblioteca para autenticação via JWT (JSON Web Tokens) no Laravel.
+- [tymon/jwt-auth](https://jwt-auth.readthedocs.io/en/develop/): Biblioteca para autenticação via JWT (JSON Web Tokens) no Laravel.
 - [knuckleswtf/scribe](./docs/Start.md): Ferramenta para geração automática de documentação de APIs RESTful no Laravel.

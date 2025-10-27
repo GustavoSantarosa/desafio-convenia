@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')
     ->namespace('V1')
     ->controller('CollaboratorController')
+    ->middleware(['auth:jwt'])
     ->group(function (): void {
         Route::apiResource('', 'CollaboratorController')
             ->parameters([

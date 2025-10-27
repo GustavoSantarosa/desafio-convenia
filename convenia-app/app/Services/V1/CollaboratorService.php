@@ -33,6 +33,7 @@ class CollaboratorService extends BaseService
 
         if ($collaborator) {
             $collaborator->update($data);
+
             return $collaborator;
         }
 

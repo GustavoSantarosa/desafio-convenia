@@ -17,4 +17,12 @@ return fn () => Route::namespace('App\\Http\\Controllers')
         Route::prefix('collaborators')
             ->name('collaborators.')
             ->group(base_path('routes/api/collaborator.php'));
+        /*
+        |--------------------------------------------------------------------------
+        | Routes For Auth
+        |--------------------------------------------------------------------------
+        */
+        Route::prefix('auth')
+            ->name('auth.')
+            ->group(base_path('routes/api/auth.php'));
     });

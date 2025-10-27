@@ -38,3 +38,8 @@ Com base no pdf e csv fonecidos, aqui esta um resumo do desenvolvimento do proje
 - Com base no csv fornecido, criei as colunas na migration de colaboradores, os formRequest para validação dos dados de entrada (sim, criei também formRequest para index e show, mais pra frente vocês entenderão o porquê :D), os resources para formatar as respostas da API, e nao menos importante, os faker da factories para utilizar nos testes mais pra frente.
 - Criei um script command no composer para rodar o pint com as regras pré-definidas, facilitando a padronização do código, e pela primeira vez, rodei o pint no projeto todo.
 - Refinado um pouco as classes criadas, e criado o BaseService para abstrair algumas funcionalidades comuns entre os services.
+- Mudando um pouco o foco, comecei a trabalhar na autenticação utilizando jwt.
+    - Configurei a biblioteca tymon/jwt-auth no projeto.
+    - Criei as rotas necessarias para login, logout e refresh token, e me.
+    - Criei um seeder para popular o banco de dados com um usuário admin para facilitar os testes.
+    - Habilitei uma validação que checa se o dominio do email existe, para evitar cadastros com emails inválidos.
