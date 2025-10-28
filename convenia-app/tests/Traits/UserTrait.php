@@ -5,18 +5,15 @@ declare(strict_types = 1);
 namespace Tests\Traits;
 
 use App\Models\User;
-use RuntimeException;
-use App\Models\Sector;
-
-use App\Models\Customer;
-
 use Illuminate\Http\Response;
 
-use function Pest\Laravel\actingAs;
+use Illuminate\Support\Facades\Artisan;
 
 use Illuminate\Support\Facades\Http;
 
-use Illuminate\Support\Facades\Artisan;
+use function Pest\Laravel\actingAs;
+
+use RuntimeException;
 
 trait UserTrait
 {
@@ -27,7 +24,7 @@ trait UserTrait
         ]); */
 
         $user = User::factory()->create([
-            'email' => 'teste@hotmail.com',
+            'email'    => 'teste@hotmail.com',
             'password' => 'password',
         ]);
 
@@ -36,8 +33,8 @@ trait UserTrait
         actingAs(auth()->user());
 
         match (config('auth.defaults.guard')) {
-            'jwt'  => $this->authJwt(),
-            default    => throw new RuntimeException('Guard not implemented in tests: ' . config('auth.defaults.guard')),
+            'jwt'   => $this->authJwt(),
+            default => throw new RuntimeException('Guard not implemented in tests: ' . config('auth.defaults.guard')),
         };
 
         return $user;
@@ -45,7 +42,7 @@ trait UserTrait
 
     private function authJwt(string $token = '', string $secret = 'password'): void
     {
-        if ($token === '') {
+        if ('' === $token) {
             $response = $this->postJson('/auth/v1/login', [
                 'email'    => auth()->user()->email,
                 'password' => $secret,

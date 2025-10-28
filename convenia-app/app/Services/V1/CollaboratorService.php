@@ -53,6 +53,7 @@ class CollaboratorService extends BaseService
         $collaborator = $this->getModel()::findOrFail($id);
 
         $collaborator->delete();
+
         return (object) [
             'message' => __('Collaborator deleted successfully.'),
         ];

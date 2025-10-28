@@ -140,7 +140,7 @@ endpoints:
     httpMethods:
       - PUT
       - PATCH
-    uri: 'collaborators/v1/{id}'
+    uri: 'collaborators/v1/{collaborator}'
     metadata:
       custom: []
       groupName: Endpoints
@@ -155,10 +155,10 @@ endpoints:
       Content-Type: application/json
       Accept: application/json
     urlParameters:
-      id:
+      collaborator:
         custom: []
-        name: id
-        description: 'The ID of the v1.'
+        name: collaborator
+        description: ''
         required: true
         example: architecto
         type: string
@@ -167,7 +167,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: architecto
+      collaborator: architecto
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -243,7 +243,7 @@ endpoints:
     custom: []
     httpMethods:
       - DELETE
-    uri: 'collaborators/v1/{id}'
+    uri: 'collaborators/v1/{collaborator_id}'
     metadata:
       custom: []
       groupName: Endpoints
@@ -258,19 +258,19 @@ endpoints:
       Content-Type: application/json
       Accept: application/json
     urlParameters:
-      id:
+      collaborator_id:
         custom: []
-        name: id
-        description: 'The ID of the v1.'
+        name: collaborator_id
+        description: 'The ID of the collaborator.'
         required: true
-        example: architecto
-        type: string
+        example: 16
+        type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: architecto
+      collaborator_id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []

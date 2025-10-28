@@ -77,11 +77,11 @@
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-POSTcollaborators-v1">
                                 <a href="#endpoints-POSTcollaborators-v1">POST collaborators/v1</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-PUTcollaborators-v1--id-">
-                                <a href="#endpoints-PUTcollaborators-v1--id-">PUT collaborators/v1/{id}</a>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-PUTcollaborators-v1--collaborator-">
+                                <a href="#endpoints-PUTcollaborators-v1--collaborator-">PUT collaborators/v1/{collaborator}</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-DELETEcollaborators-v1--id-">
-                                <a href="#endpoints-DELETEcollaborators-v1--id-">DELETE collaborators/v1/{id}</a>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-DELETEcollaborators-v1--collaborator_id-">
+                                <a href="#endpoints-DELETEcollaborators-v1--collaborator_id-">DELETE collaborators/v1/{collaborator_id}</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-POSTauth-v1-login">
                                 <a href="#endpoints-POSTauth-v1-login">POST auth/v1/login</a>
@@ -106,7 +106,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: October 27, 2025</li>
+        <li>Last updated: October 28, 2025</li>
     </ul>
 </div>
 
@@ -145,7 +145,7 @@ You can switch the language used with the tabs at the top right (or from the nav
     "http://localhost:8000/collaborators/v1/import" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --form "file=@C:\Users\bolot\AppData\Local\Temp\php2D14.tmp" </code></pre></div>
+    --form "file=@C:\Users\bolot\AppData\Local\Temp\php842E.tmp" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -253,7 +253,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be a file. Example: <code>C:\Users\bolot\AppData\Local\Temp\php2D14.tmp</code></p>
+<p>Must be a file. Example: <code>C:\Users\bolot\AppData\Local\Temp\php842E.tmp</code></p>
         </div>
         </form>
 
@@ -445,14 +445,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
-                    <h2 id="endpoints-PUTcollaborators-v1--id-">PUT collaborators/v1/{id}</h2>
+                    <h2 id="endpoints-PUTcollaborators-v1--collaborator-">PUT collaborators/v1/{collaborator}</h2>
 
 <p>
 </p>
 
 
 
-<span id="example-requests-PUTcollaborators-v1--id-">
+<span id="example-requests-PUTcollaborators-v1--collaborator-">
 <blockquote>Example request:</blockquote>
 
 
@@ -497,45 +497,45 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-PUTcollaborators-v1--id-">
+<span id="example-responses-PUTcollaborators-v1--collaborator-">
 </span>
-<span id="execution-results-PUTcollaborators-v1--id-" hidden>
+<span id="execution-results-PUTcollaborators-v1--collaborator-" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-PUTcollaborators-v1--id-"></span>:
+                id="execution-response-status-PUTcollaborators-v1--collaborator-"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-PUTcollaborators-v1--id-"
+    <pre class="json"><code id="execution-response-content-PUTcollaborators-v1--collaborator-"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-PUTcollaborators-v1--id-" hidden>
+<span id="execution-error-PUTcollaborators-v1--collaborator-" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-PUTcollaborators-v1--id-">
+    <pre><code id="execution-error-message-PUTcollaborators-v1--collaborator-">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-PUTcollaborators-v1--id-" data-method="PUT"
-      data-path="collaborators/v1/{id}"
+<form id="form-PUTcollaborators-v1--collaborator-" data-method="PUT"
+      data-path="collaborators/v1/{collaborator}"
       data-authed="0"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('PUTcollaborators-v1--id-', this);">
+      onsubmit="event.preventDefault(); executeTryOut('PUTcollaborators-v1--collaborator-', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-PUTcollaborators-v1--id-"
-                    onclick="tryItOut('PUTcollaborators-v1--id-');">Try it out ⚡
+                    id="btn-tryout-PUTcollaborators-v1--collaborator-"
+                    onclick="tryItOut('PUTcollaborators-v1--collaborator-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-PUTcollaborators-v1--id-"
-                    onclick="cancelTryOut('PUTcollaborators-v1--id-');" hidden>Cancel 🛑
+                    id="btn-canceltryout-PUTcollaborators-v1--collaborator-"
+                    onclick="cancelTryOut('PUTcollaborators-v1--collaborator-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-PUTcollaborators-v1--id-"
+                    id="btn-executetryout-PUTcollaborators-v1--collaborator-"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -543,11 +543,11 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-darkblue">PUT</small>
-            <b><code>collaborators/v1/{id}</code></b>
+            <b><code>collaborators/v1/{collaborator}</code></b>
         </p>
             <p>
             <small class="badge badge-purple">PATCH</small>
-            <b><code>collaborators/v1/{id}</code></b>
+            <b><code>collaborators/v1/{collaborator}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -556,7 +556,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="PUTcollaborators-v1--id-"
+                              name="Content-Type"                data-endpoint="PUTcollaborators-v1--collaborator-"
                value="application/json"
                data-component="header">
     <br>
@@ -568,7 +568,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="PUTcollaborators-v1--id-"
+                              name="Accept"                data-endpoint="PUTcollaborators-v1--collaborator-"
                value="application/json"
                data-component="header">
     <br>
@@ -576,16 +576,16 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
                     <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+                <b style="line-height: 2;"><code>collaborator</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="id"                data-endpoint="PUTcollaborators-v1--id-"
+                              name="collaborator"                data-endpoint="PUTcollaborators-v1--collaborator-"
                value="architecto"
                data-component="url">
     <br>
-<p>The ID of the v1. Example: <code>architecto</code></p>
+<p>Example: <code>architecto</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -594,7 +594,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="name"                data-endpoint="PUTcollaborators-v1--id-"
+                              name="name"                data-endpoint="PUTcollaborators-v1--collaborator-"
                value="b"
                data-component="body">
     <br>
@@ -606,7 +606,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="email"                data-endpoint="PUTcollaborators-v1--id-"
+                              name="email"                data-endpoint="PUTcollaborators-v1--collaborator-"
                value="zbailey@example.net"
                data-component="body">
     <br>
@@ -618,7 +618,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="cpf"                data-endpoint="PUTcollaborators-v1--id-"
+                              name="cpf"                data-endpoint="PUTcollaborators-v1--collaborator-"
                value="iyvdljnikhwayk"
                data-component="body">
     <br>
@@ -630,7 +630,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="city"                data-endpoint="PUTcollaborators-v1--id-"
+                              name="city"                data-endpoint="PUTcollaborators-v1--collaborator-"
                value="c"
                data-component="body">
     <br>
@@ -642,7 +642,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="state"                data-endpoint="PUTcollaborators-v1--id-"
+                              name="state"                data-endpoint="PUTcollaborators-v1--collaborator-"
                value="m"
                data-component="body">
     <br>
@@ -650,27 +650,27 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
-                    <h2 id="endpoints-DELETEcollaborators-v1--id-">DELETE collaborators/v1/{id}</h2>
+                    <h2 id="endpoints-DELETEcollaborators-v1--collaborator_id-">DELETE collaborators/v1/{collaborator_id}</h2>
 
 <p>
 </p>
 
 
 
-<span id="example-requests-DELETEcollaborators-v1--id-">
+<span id="example-requests-DELETEcollaborators-v1--collaborator_id-">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/collaborators/v1/architecto" \
+    "http://localhost:8000/collaborators/v1/16" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/collaborators/v1/architecto"
+    "http://localhost:8000/collaborators/v1/16"
 );
 
 const headers = {
@@ -685,45 +685,45 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-DELETEcollaborators-v1--id-">
+<span id="example-responses-DELETEcollaborators-v1--collaborator_id-">
 </span>
-<span id="execution-results-DELETEcollaborators-v1--id-" hidden>
+<span id="execution-results-DELETEcollaborators-v1--collaborator_id-" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-DELETEcollaborators-v1--id-"></span>:
+                id="execution-response-status-DELETEcollaborators-v1--collaborator_id-"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-DELETEcollaborators-v1--id-"
+    <pre class="json"><code id="execution-response-content-DELETEcollaborators-v1--collaborator_id-"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-DELETEcollaborators-v1--id-" hidden>
+<span id="execution-error-DELETEcollaborators-v1--collaborator_id-" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-DELETEcollaborators-v1--id-">
+    <pre><code id="execution-error-message-DELETEcollaborators-v1--collaborator_id-">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-DELETEcollaborators-v1--id-" data-method="DELETE"
-      data-path="collaborators/v1/{id}"
+<form id="form-DELETEcollaborators-v1--collaborator_id-" data-method="DELETE"
+      data-path="collaborators/v1/{collaborator_id}"
       data-authed="0"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('DELETEcollaborators-v1--id-', this);">
+      onsubmit="event.preventDefault(); executeTryOut('DELETEcollaborators-v1--collaborator_id-', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-DELETEcollaborators-v1--id-"
-                    onclick="tryItOut('DELETEcollaborators-v1--id-');">Try it out ⚡
+                    id="btn-tryout-DELETEcollaborators-v1--collaborator_id-"
+                    onclick="tryItOut('DELETEcollaborators-v1--collaborator_id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-DELETEcollaborators-v1--id-"
-                    onclick="cancelTryOut('DELETEcollaborators-v1--id-');" hidden>Cancel 🛑
+                    id="btn-canceltryout-DELETEcollaborators-v1--collaborator_id-"
+                    onclick="cancelTryOut('DELETEcollaborators-v1--collaborator_id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-DELETEcollaborators-v1--id-"
+                    id="btn-executetryout-DELETEcollaborators-v1--collaborator_id-"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -731,7 +731,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-red">DELETE</small>
-            <b><code>collaborators/v1/{id}</code></b>
+            <b><code>collaborators/v1/{collaborator_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -740,7 +740,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="DELETEcollaborators-v1--id-"
+                              name="Content-Type"                data-endpoint="DELETEcollaborators-v1--collaborator_id-"
                value="application/json"
                data-component="header">
     <br>
@@ -752,7 +752,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="DELETEcollaborators-v1--id-"
+                              name="Accept"                data-endpoint="DELETEcollaborators-v1--collaborator_id-"
                value="application/json"
                data-component="header">
     <br>
@@ -760,16 +760,16 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
                     <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
+                <b style="line-height: 2;"><code>collaborator_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
  &nbsp;
  &nbsp;
-                <input type="text" style="display: none"
-                              name="id"                data-endpoint="DELETEcollaborators-v1--id-"
-               value="architecto"
+                <input type="number" style="display: none"
+               step="any"               name="collaborator_id"                data-endpoint="DELETEcollaborators-v1--collaborator_id-"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the v1. Example: <code>architecto</code></p>
+<p>The ID of the collaborator. Example: <code>16</code></p>
             </div>
                     </form>
 
