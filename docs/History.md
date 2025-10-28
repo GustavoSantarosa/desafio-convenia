@@ -57,5 +57,9 @@ Com base no pdf e csv fonecidos, aqui esta um resumo do desenvolvimento do proje
 ## Fase 5: Segundo dia de Desenvolvimento
 - Olha só quem voltou para continuar o desafio :D, reparei que o prazo era até dia 28/10 as 16:58 hrs, então vamos lá.
 - Criei a fk do owner na migration de collaborators, e criei uma trait com scope global para ajudar a filtrar e no creating de colaboradores, atribuindo o owner automaticamente.
+- Montado toda a infraestrutura de testes com pestphp, criando testes de unidade e integração para as principais funcionalidades do sistema. Com auxilio da ia para fazer o "grosso", e algumas adaptações minhas, consegui criar testes interessantes.
+  - Ajustado o default do pest para utilizar o database transaction, para manter o banco limpo entre os testes.
+  - Criei alguns testes simples de unidade para verificar se tem dd, dump ou die no código, para evitar que isso vá para produção.
+  - Criei tambem um autenticador de testes, para facilitar a autenticação nos testes.
 
 

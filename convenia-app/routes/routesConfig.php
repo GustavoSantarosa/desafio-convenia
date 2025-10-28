@@ -16,6 +16,7 @@ return fn () => Route::namespace('App\\Http\\Controllers')
         */
         Route::prefix('collaborators')
             ->name('collaborators.')
+            ->middleware(['auth:jwt'])
             ->group(base_path('routes/api/collaborator.php'));
         /*
         |--------------------------------------------------------------------------

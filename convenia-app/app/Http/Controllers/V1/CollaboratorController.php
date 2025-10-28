@@ -15,6 +15,9 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * @method CollaboratorService getService()
+ */
 class CollaboratorController extends BaseController
 {
     protected string $service  = CollaboratorService::class;
@@ -29,28 +32,38 @@ class CollaboratorController extends BaseController
         return $this->response($this->getResource(), $collaborators);
     }
 
-    public function show(Request $request, int $id): JsonResponse
+    public function show(int $id): JsonResponse
     {
-        return $this->getService()
-            ->show($id, $request->get('includes', []));
+        $collaborator = $this->getService()
+            ->findById($id);
+
+        return $this->response($this->getResource(), $collaborator);
     }
 
     public function store(StoreRequest $request): JsonResponse
     {
-        return $this->getService()
-            ->store($request->validated());
+        $collaborator = $this->getService()
+            ->create($request->validated());
+
+        return $this->response($this->getResource(), $collaborator);
     }
 
     public function update(UpdateRequest $request, int $id): JsonResponse
     {
-        return $this->getService()
+        $collaborator = $this->getService()
             ->update($id, $request->validated());
+
+        return $this->response($this->getResource(), $collaborator);
     }
 
     public function destroy(int $id): JsonResponse
     {
-        return $this->getService()
-            ->destroy($id);
+        $result = $this->getService()
+            ->delete($id);
+
+        return response()->json([
+            'message' => $result->message,
+        ]);
     }
 
     public function import(ImportRequest $request): JsonResponse

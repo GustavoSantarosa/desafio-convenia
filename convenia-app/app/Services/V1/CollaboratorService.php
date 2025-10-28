@@ -27,7 +27,7 @@ class CollaboratorService extends BaseService
 
     public function findById(int $id): ?Collaborator
     {
-        return $this->getModel()::find($id);
+        return $this->getModel()::findOrFail($id);
     }
 
     public function create(array $data): Collaborator
@@ -48,15 +48,14 @@ class CollaboratorService extends BaseService
         return null;
     }
 
-    public function delete(int $id): bool
+    public function delete(int $id): object
     {
-        $collaborator = $this->getModel()::find($id);
+        $collaborator = $this->getModel()::findOrFail($id);
 
-        if ($collaborator) {
-            return $collaborator->delete();
-        }
-
-        return false;
+        $collaborator->delete();
+        return (object) [
+            'message' => __('Collaborator deleted successfully.'),
+        ];
     }
 
     public function import(UploadedFile $data): object

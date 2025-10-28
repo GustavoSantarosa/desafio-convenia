@@ -46,10 +46,10 @@ class BaseController
         }
 
         $resource = $result?->data instanceof LengthAwarePaginator || $result?->data instanceof Collection
-            ? $resource::collection($result?->data)
-            : new $resource($result?->data);
+            ? ($resource::collection($result?->data))->items()
+            : new $resource($result);
 
-        $content['data'] = $resource->items() ?? $resource;
+        $content['data'] = $resource;
 
         return response()->json($content, $status);
     }

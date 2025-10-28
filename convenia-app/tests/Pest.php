@@ -14,7 +14,7 @@ declare(strict_types = 1);
 */
 
 pest()->extend(Tests\TestCase::class)
- // ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
+    ->use(Illuminate\Foundation\Testing\DatabaseTransactions::class)
     ->in('Feature');
 
 /*
@@ -28,9 +28,7 @@ pest()->extend(Tests\TestCase::class)
 |
 */
 
-expect()->extend('toBeOne', function () {
-    return $this->toBe(1);
-});
+expect()->extend('toBeOne', fn () => $this->toBe(1));
 
 /*
 |--------------------------------------------------------------------------
@@ -43,7 +41,28 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function dumpTable(string $table, array $fields = ['*']): void
 {
-    // ..
+    dump([
+        $table,
+        Illuminate\Support\Facades\DB::table($table)->get($fields)->toArray(),
+    ]);
+}
+
+function ddTable(string $table, array $fields = ['*']): void
+{
+    dd([
+        $table,
+        Illuminate\Support\Facades\DB::table($table)->get($fields)->toArray(),
+    ]);
+}
+
+function enableQuery(): void
+{
+    Illuminate\Support\Facades\DB::listen(function ($query): void {
+        dump([
+            $query->sql,
+            $query->bindings,
+        ]);
+    });
 }
