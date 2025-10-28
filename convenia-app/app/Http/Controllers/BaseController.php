@@ -4,12 +4,15 @@ declare(strict_types = 1);
 
 namespace App\Http\Controllers;
 
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 class BaseController
 {
+    use AuthorizesRequests;
+
     protected string $service;
     protected string $resource;
 

@@ -61,5 +61,16 @@ Com base no pdf e csv fonecidos, aqui esta um resumo do desenvolvimento do proje
   - Ajustado o default do pest para utilizar o database transaction, para manter o banco limpo entre os testes.
   - Criei alguns testes simples de unidade para verificar se tem dd, dump ou die no código, para evitar que isso vá para produção.
   - Criei tambem um autenticador de testes, para facilitar a autenticação nos testes.
+  - Por mais que ja havia criado um scope global para prevenir o acesso de colaboradores entre owners diferentes, tambem criei  algumas policies para reforçar a segurança.(a pedido do desafio)
+
+## Fase 6: Finalização e Documentação
+- Revisei todo o código, garantindo que estivesse limpo, bem estruturado e seguindo as melhores práticas de desenvolvimento.
+- Gere a documentação da API utilizando o Scribe, garantindo que todas as rotas e funcionalidades estivessem bem documentadas para facilitar o uso e entendimento da API.
+- Atualizei o README.md com instruções claras sobre como configurar, executar e testar a aplicação.
+- Fiz um commit final com todas as alterações e enviei o código para o repositório no GitHub.
+
+# Considerações Finais
+- Agradeço pela oportunidade de participar deste desafio técnico. Foi uma experiência valiosa que me permitiu aplicar meus conhecimentos em desenvolvimento web utilizando Laravel e outras tecnologias relacionadas.
+- Caso tenha esquecido de alguma coisa ou queira que eu aprofunde mais em algum ponto, estou à disposição para complementar as informações.
 
 

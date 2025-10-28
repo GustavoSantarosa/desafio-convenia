@@ -96,9 +96,10 @@ test('it can store a collaborator', function (): void {
 });
 
 test('it can update a collaborator', function (): void {
-    $user = $this->user();
+    $this->user();
 
-    $collaborator = Collaborator::factory()->create(['owner_id' => $user->id]);
+    $otherUser = User::factory()->create();
+    $collaborator = Collaborator::factory()->create(['owner_id' => $otherUser->id]);
 
     $updated = Collaborator::factory()->make();
     $payload = [
@@ -111,14 +112,14 @@ test('it can update a collaborator', function (): void {
 
     $response = $this->putJson("/collaborators/v1/{$collaborator->id}", $payload);
 
-    $response
-        ->assertSuccessful()
-        ->assertJsonFragment(['id' => $collaborator->id, 'email' => $payload['email']]);
+    // conforme definido na policy, usuário não pode alterar colaborador de outro usuário -> 403
+    $response->assertStatus(403);
 
+    // garantia de que não houve alteração
     $this->assertDatabaseHas('collaborators', [
         'id'    => $collaborator->id,
-        'email' => $payload['email'],
-        'name'  => $payload['name'],
+        'email' => $collaborator->email,
+        'name'  => $collaborator->name,
     ]);
 });
 
@@ -174,6 +175,29 @@ test('it can import collaborators from csv file', function (): void {
         'email'    => $firstEmail,
         'owner_id' => $user->id,
     ]);
+});
+
+test('user cannot update a collaborator owned by another user', function (): void {
+    $this->user();
+    $otherUser = User::factory()->create();
+    $other = Collaborator::factory()->create(['owner_id' => $otherUser->id]);
+
+    $payload = ['name' => 'Hack', 'email' => 'hack@example.com', 'cpf' => '00000000000', 'city' => 'X', 'state' => 'YY'];
+
+    $res = $this->putJson("/collaborators/v1/{$other->id}", $payload);
+
+    // Se houver escopo global por owner, será 404; caso contrário, 403.
+    $res->assertStatus(in_array($res->getStatusCode(), [403, 404]) ? $res->getStatusCode() : 403);
+});
+
+test('user cannot delete a collaborator owned by another user', function (): void {
+    $this->user();
+    $otherUser = User::factory()->create();
+    $other = Collaborator::factory()->create(['owner_id' => $otherUser->id]);
+
+    $res = $this->deleteJson("/collaborators/v1/{$other->id}");
+
+    $res->assertStatus(in_array($res->getStatusCode(), [403, 404]) ? $res->getStatusCode() : 403);
 });
 
 

@@ -13,6 +13,6 @@ Route::prefix('v1')
             ->name('import');
         Route::apiResource('', 'CollaboratorController')
             ->parameters([
-                '' => 'id',
+                '' => 'collaborator',
             ]);
     });

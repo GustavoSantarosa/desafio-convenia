@@ -10,6 +10,7 @@ use App\Http\Requests\V1\Collaborator\IndexRequest;
 use App\Http\Requests\V1\Collaborator\StoreRequest;
 use App\Http\Requests\V1\Collaborator\UpdateRequest;
 use App\Http\Resources\CollaboratorResource;
+use App\Models\Collaborator;
 use App\Services\V1\CollaboratorService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
@@ -22,8 +23,6 @@ class CollaboratorController extends BaseController
 {
     protected string $service  = CollaboratorService::class;
     protected string $resource = CollaboratorResource::class;
-
-    protected array $allowedIncludes = [];
 
     public function index(IndexRequest $request): JsonResponse | Collection
     {
@@ -48,18 +47,22 @@ class CollaboratorController extends BaseController
         return $this->response($this->getResource(), $collaborator);
     }
 
-    public function update(UpdateRequest $request, int $id): JsonResponse
+    public function update(UpdateRequest $request, int $collaborator): JsonResponse
     {
+        $this->authorize('update', $collaborator);
+
         $collaborator = $this->getService()
-            ->update($id, $request->validated());
+            ->update($collaborator, $request->validated());
 
         return $this->response($this->getResource(), $collaborator);
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Collaborator $collaborator): JsonResponse
     {
+        $this->authorize('delete', $collaborator);
+
         $result = $this->getService()
-            ->delete($id);
+            ->delete($collaborator->id);
 
         return response()->json([
             'message' => $result->message,
