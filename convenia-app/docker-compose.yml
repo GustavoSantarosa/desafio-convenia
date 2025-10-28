@@ -1,0 +1,30 @@
+services:
+  desafio-convenia:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: desafio-convenia
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www
+      - /var/www/vendor
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:${MYSQL_VERSION:-8.0}
+    container_name: desafio-convenia-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-secret}
+      MYSQL_ROOT_HOST: ${DB_HOST:-localhost}
+      MYSQL_DATABASE: ${DB_DATABASE:-convenia_db}
+      MYSQL_USER: ${DB_USERNAME:-convenia_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-convenia_password}
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:

@@ -2,6 +2,7 @@ FROM php:8.4.10-cli
 
 # Dependências do sistema
 RUN apt-get update && apt-get install -y \
+    supervisor \
     libzip-dev unzip git curl libpng-dev libonig-dev libxml2-dev \
     libbrotli-dev \
     pkg-config \
@@ -19,13 +20,13 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www
 
 # Copia o código do projeto
-COPY ./../../ .
+COPY . .
 
 # Instala dependências PHP
 RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
 # Copia configuração do Supervisor
-COPY ./../../supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+COPY ./supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 # Porta exposta
 EXPOSE 8000
